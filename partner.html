@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FLAMES Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>💞 Who’s Your Crush? 💞</h1>
+    <form id="partnerForm">
+      <input type="text" name="partnerName" placeholder="Partner's Name" required>
+      <button type="submit">See the Magic 💖</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('partnerForm');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const urlParams = new URLSearchParams(window.location.search);
+      const yourName = urlParams.get('yourName');
+      const partnerName = form.partnerName.value;
+      window.location.href = `result.html?yourName=${yourName}&partnerName=${partnerName}`;
+    });
+  </script>
+</body>
+</html>
